@@ -1,0 +1,2 @@
+# Store text files with Unix line endings so the Linux build server and Windows agree.
+* text=auto eol=lf

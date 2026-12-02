@@ -1,0 +1,14 @@
+# dependencies & build output (Render rebuilds these itself)
+node_modules
+dist
+
+# local tooling / editor
+.claude/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# logs & secrets (this project needs no secrets, but never commit them if you add any)
+*.log
+.env
+.env.*

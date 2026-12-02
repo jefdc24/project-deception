@@ -1,0 +1,20 @@
+# Render Blueprint — one free web service that serves the website AND runs the real-time game server.
+# In Render: New → Blueprint → pick this GitHub repo → Apply.
+services:
+  - type: web
+    name: project-deception
+    runtime: node
+    plan: free
+    # Dev dependencies (Vite, TypeScript, Tailwind) are needed to build the website.
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true # every push to GitHub's main branch redeploys the site
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      # Players reach the server through Render's proxy: read the real client address from X-Forwarded-For.
+      - key: TRUST_PROXY
+        value: "1"
